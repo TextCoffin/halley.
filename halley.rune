@@ -1,0 +1,318 @@
+# Halley configuration.
+#
+# A short starter: the settings people change first. Every other option keeps
+# its default and is documented at
+#   https://saltnpepper97.github.io/halley-site/wiki/config
+# examples/halley.reference.rune in the Halley repository lists them all.
+#
+#   halleyctl config edit     open this file in $VISUAL or $EDITOR
+#   halleyctl config verify   check it for mistakes
+#
+# Valid saves apply immediately. An invalid save is rejected and the last
+# valid configuration stays active. Halley never rewrites this file.
+
+# Programs to start with the session.
+# More: https://saltnpepper97.github.io/halley-site/wiki/config/autostart
+autostart:
+  # once "waybar"
+  # once "mako"
+	once	"swaybg -i /home/textcoffin/Wallpapers/1793262428149.png -m fill"
+end
+
+
+
+# More: https://saltnpepper97.github.io/halley-site/wiki/config/input
+input:
+	# "click" focuses a window when you click it; "hover" when the pointer
+	# enters it.
+	#focus-mode "click"
+	focus-mode "hover"	
+
+	keyboard:
+		layout "us,ru"
+		#variant ""
+		options "grp:win_space_toggle"
+		#model ""
+	end
+end
+
+# More: https://saltnpepper97.github.io/halley-site/wiki/config/cursor
+cursor:
+	#theme "default"
+	#theme "Tumi's-3D-Crystal"  
+	#theme "Adwaita"
+	theme "bibata-material-dark"
+	size 24
+end
+
+env:
+	XCURSOR_THEME "Tumi's-3D-Crystal"
+	XCURSOR_SIZE "24"
+
+	GTK_THEME "Adwaita:dark"
+	QT_QPA_PLATFORMTHEME "qt6ct"
+	QT_STYLE_OVERRIDE "kvantum"
+end
+
+view:
+	output:
+		name "DP-1"
+		width 3440
+		height 1440
+		rate 180.000
+		scale 1.0
+	end
+end
+
+# More: https://saltnpepper97.github.io/halley-site/wiki/config/decorations
+decorations:
+	border:
+		size 3	
+		colour-focused "#622eff"
+		colour-unfocused "#1d026e"
+	
+end
+
+titlebars:
+	enabled false
+	end
+end
+
+# The font for Halley's own labels, cards and notices.
+# More: https://saltnpepper97.github.io/halley-site/wiki/config/font
+font:
+  family "monospace"
+  size 11
+end
+
+# Optionally, windows left entirely off screen collapse into nodes after a
+# delay. Windows you can see never do. Mod+N collapses or restores a window
+# yourself.
+# More: https://saltnpepper97.github.io/halley-site/wiki/config/decay
+decay:
+  enabled false
+  delay-seconds 600
+end
+
+# More: https://saltnpepper97.github.io/halley-site/wiki/config/screenshot
+screenshot:
+	directory "$env.HOME/Pictures/Screenshots"
+	clipboard true
+end
+
+# Halley animates opening, closing, fullscreen, arrange and nodes. Set
+# `enabled false` to switch every animation off at once.
+# More: https://saltnpepper97.github.io/halley-site/wiki/config/animations
+animations:
+  enabled true
+
+  window-open:
+    # "center-out", "fade", or "launch" (an arc from where it was launched).
+    type "center-out"
+    duration-ms 300
+  end
+
+  window-close:
+    # "shrink", "fade", or "retract".
+    type "shrink"
+    duration-ms 270
+  end
+
+  fullscreen:
+    motion "spring"
+    damping-ratio 1.0
+    stiffness 800.0
+  end
+end
+
+field:
+	min-zoom 0.1
+	max-zoom 1
+end
+
+clusters:
+	join-dwell-ms 150 
+end
+
+node:
+	show-labels "hover"
+	show-app-icons "always"
+	shape "squircle"
+	label-shape "squircle"
+	icon-size 0.72
+	opacity 0.6
+	background-colour "#12141d"
+	border-colour "#622eff66"
+	border-colour-highlighted "#622eff"
+	click-collapsed-pan "never"
+end
+
+overlays:
+	background-colour "#00000000"
+	text-colour "#e6e9f5"
+	error-colour "#fb4934"
+	border-colour "#622eff"
+	radius 8
+	borders true
+	border-size 2
+		notifications:
+			position "top-center"
+			offset-x 0
+			offset-y 0
+			success-duration-ms 2000
+			error-duration-ms 9000
+		end
+		zoom-indicator:
+			enabled true
+			position "bottom-center"
+			hold-duration-ms 750
+			fade-duration-ms 180
+			background true
+			opacity 1.00
+		end
+end
+
+
+# Everything else keeps its default, documented at the link above:
+# wallpaper, effects (blur and shadows), overlays, field, node, clusters,
+# bearings, trail, physics, placement, rules, view and debug.
+effects:
+	blur:
+		overlays true
+	end
+end
+
+rules:
+	window-rule:
+		app-id "foot"
+		blur true
+	end
+	window-rule:
+		app-id "vesktop"
+		blur true
+	end
+	window-rule:
+		app-id "pcmanfm"
+		#opacity 0.85
+		blur true
+	end
+end
+
+# Bindings. This list replaces Halley's built-in bindings rather than adding
+# to them, so a binding removed here is unbound.
+# More: https://saltnpepper97.github.io/halley-site/wiki/config/keybinds
+keybinds:
+  # The key `$var.mod` stands for: "super", "alt", "ctrl" or "shift".
+	mod "super"
+	
+	#"Alt+a" "sh -c 'grim -g \"$(slurp\" - | wl-copy'"
+	#custom screenshoot	
+
+	"alt+a" "sh -c 'RECT=$(slurp -b 00000088 -c ffffff88 -f \"%x %y %w %h\") && [ -n \"$RECT\" ] && OUT=$(halleyctl capture region -o DP-1 --rect $RECT --silent) && FILE=${OUT#saved: } && [ -f \"$FILE\" ] && wl-copy --type image/png < \"$FILE\" && rm -f \"$FILE\"'"
+	
+	"alt+q" "sh -c 'OUT=$(halleyctl capture screen -o DP-1 --silent) && FILE=${OUT#saved: } && [ -f \"$FILE\" ] && wl-copy --type image/png < \"$FILE\" && rm -f \"$FILE\"'"
+
+	"$var.mod+alt+a" "obs-cmd --websocket obsws://localhost:4455/ replay save"
+	"$var.mod+n" "/home/textcoffin/.local/bin/autoclick.sh"
+
+
+  # Basics. `quit` asks before leaving.
+  "$var.mod+shift+e" "quit"
+  "$var.mod+q" "close-focused"
+  "$var.mod+f" "toggle-fullscreen"
+  "$var.mod+m" "maximize-focused"
+  "$var.mod+w" "toggle-state"
+  "$var.mod+p" "toggle-focused-pin"
+  "$var.mod+shift+r" "reload"
+
+  # Launch. `default-terminal` opens the first terminal it finds; Lift is
+  # Halley's launcher, installed separately.
+  "$var.mod+e" "foot"
+  "$var.mod+d" "halley-lift"
+
+  # Arrange the visible windows into a mosaic; press again to undo.
+  "$var.mod+a" "arrange-visible"
+
+  # Finding things: zoom-fit zooms out to show everything, Bearings points to
+  # what is off screen, Alt+Tab and the Trail walk recent windows.
+  "$var.mod+o" "zoom-fit"
+  "$var.mod+z" "bearings-show"
+  "$var.mod+shift+z" "bearings-toggle"
+  "alt+tab" "cycle-focus"
+  "alt+shift+tab" "cycle-focus-backward"
+  "$var.mod+h" "center-last-focused"
+  "$var.mod+comma" "trail-prev"
+  "$var.mod+period" "trail-next"
+
+  # Focus the nearest window in a direction.
+  "$var.mod+left" "focus-left"
+  "$var.mod+right" "focus-right"
+  "$var.mod+up" "focus-up"
+  "$var.mod+down" "focus-down"
+
+  # Focus the next monitor in a direction.
+  "$var.mod+shift+left" "monitor-focus left"
+  "$var.mod+shift+right" "monitor-focus right"
+  "$var.mod+shift+up" "monitor-focus up"
+  "$var.mod+shift+down" "monitor-focus down"
+
+  # Resize the focused window on the Field, or swap tiles inside a cluster.
+  "$var.mod+ctrl+left" "cluster-tile-swap-left" with scope "tile"
+  "$var.mod+ctrl+right" "cluster-tile-swap-right" with scope "tile"
+  "$var.mod+ctrl+up" "cluster-tile-swap-up" with scope "tile"
+  "$var.mod+ctrl+down" "cluster-tile-swap-down" with scope "tile"
+  "$var.mod+ctrl+left" "resize-window-left" with scope "field"
+  "$var.mod+ctrl+right" "resize-window-right" with scope "field"
+  "$var.mod+ctrl+up" "resize-window-up" with scope "field"
+  "$var.mod+ctrl+down" "resize-window-down" with scope "field"
+
+  # Clusters are optional named groups of windows. Make one, change its
+  # layout, float a member, or open one by slot (0 is slot 10).
+	"$var.mod+shift+c" "cluster-mode"
+	"$var.mod+x" "cluster-layout-cycle"
+	"$var.mod+c" "cluster-toggle-float"
+	"$var.mod+1" "cluster-slot-1"
+	"$var.mod+2" "cluster-slot-2"
+	"$var.mod+3" "cluster-slot-3"
+	"$var.mod+4" "cluster-slot-4"
+	"$var.mod+5" "cluster-slot-5"
+	"$var.mod+6" "cluster-slot-6"
+	"$var.mod+7" "cluster-slot-7"
+	"$var.mod+8" "cluster-slot-8"
+	"$var.mod+9" "cluster-slot-9"
+	"$var.mod+0" "cluster-slot-10"
+
+  # Zoom the Field out, in, or back to normal.
+#	"$var.mod+minus" "zoom-out"
+#	"$var.mod+equal" "zoom-in"
+#	"$var.mod+shift+0" "zoom-reset"
+
+	"$var.mod+shift+scroll-down" "zoom-out"
+	"$var.mod+shift+scroll-up" "zoom-in"
+	"$var.mod+shift+click-middle" "zoom-reset"
+
+	"alt+scroll-down" "zoom-out"
+	"alt+scroll-up" "zoom-in"
+	"alt+click-middle" "zoom-reset"
+	
+
+#	"Print" "screenshot"
+
+  # Anything that is not a built-in action runs as a command.
+  "XF86AudioRaiseVolume" "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ --limit 1.0" with repeat true
+  "XF86AudioLowerVolume" "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-" with repeat true
+  "XF86AudioMute" "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+
+  # Mouse: Mod+drag moves a window, Mod+right-drag resizes it,
+  # Mod+Shift+drag pans while carrying it, and dragging empty Field pans.
+	"$var.mod+click-left"  "move-window"
+	"$var.mod+click-right" "resize-window"
+	"$var.mod+click-left" "drag-pan"
+  	"$var.mod+shift+click-left" "pan-field-always"
+	"click-left" "pan-field"
+
+	#custom
+	"alt+z" "playerctl previous"	
+	"alt+x" "playerctl play-pause"
+	"alt+c" "playerctl next"
+end
