@@ -39,19 +39,28 @@ end
 # More: https://saltnpepper97.github.io/halley-site/wiki/config/cursor
 cursor:
 	#theme "default"
-	#theme "Tumi's-3D-Crystal"  
+	theme "ArchCursorTheme" #https://www.gnome-look.org/p/999988
+	
 	#theme "Adwaita"
-	theme "bibata-material-dark"
+	#theme "Jyu_chan_Cursor_linux_V2"
+	#theme "Katana"
+	
 	size 24
+	
+	disable-hardware-cursor true
+	hide-when-typing false
+	hide-on-keyboard-nav true
+	hide-on-touch true
+	hide-after-ms 2000
 end
 
 env:
-	XCURSOR_THEME "Tumi's-3D-Crystal"
-	XCURSOR_SIZE "24"
+	#XCURSOR_THEME "ArchCursorTheme"
+	#XCURSOR_SIZE "24"
 
-	GTK_THEME "Adwaita:dark"
-	QT_QPA_PLATFORMTHEME "qt6ct"
-	QT_STYLE_OVERRIDE "kvantum"
+	#GTK_THEME "Adwaita:dark"
+	#QT_QPA_PLATFORMTHEME "qt6ct"
+	#QT_STYLE_OVERRIDE "kvantum"
 end
 
 view:
@@ -126,8 +135,18 @@ animations:
 end
 
 field:
-	min-zoom 0.1
-	max-zoom 1
+	 pins:
+		corner "top-right"
+		colour "#a855f7"
+		background-colour "#00000000"
+		size 2.0
+	end
+	
+	zoom:
+		enabled true
+		min 0.05
+		smooth-rate 8
+	end
 end
 
 clusters:
