@@ -206,13 +206,20 @@ rules:
 		app-id "foot"
 		blur true
 	end
+	
 	window-rule:
 		app-id "vesktop"
 		blur true
 	end
+	
 	window-rule:
 		app-id "pcmanfm"
 		#opacity 0.85
+		blur true
+	end
+	
+	window-rule:
+		app-id "discord"
 		blur true
 	end
 end
